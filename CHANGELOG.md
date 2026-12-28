@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0
+
+- Initial public snapshot of Project Console for Herdr.
+- Project-first portfolio and project workspace (overview, pipeline, tasks, agents, activity).
+- Projects sidebar block with local Agents expansion and a collapsible section header.
+- Theme-aware contrast, responsive layout, accessible status menu, fast cached project navigation.
