@@ -309,6 +309,34 @@ test("projects sidebar source: static heading, local fold affordances, no server
   assert.ok(source.includes("this.opened") && source.includes("this.folded"), "local expand state for selected and non-selected rows");
   assert.ok(source.includes("openMember(member)") && source.includes("pane.focus") && source.includes("terminal.peek"));
   assert.equal(source.includes("// openProject") || source.includes("setShared(SIDEBAR_REQUEST_KEY"), true);
+  assert.ok(headSrc.includes('id("pc-side-projects-open")'), "heading has an Open Project button");
+  assert.ok(headSrc.includes("showConsole()"), "heading button opens the Project Console tab");
+});
+
+test("projects sidebar: header Open Project button selects the existing console tab", () => {
+  const { view, cx, runCalls } = loadMod("en");
+  const tree = view.render(cx);
+  const button = findById(tree, (id) => id === "pc-side-projects-open")[0];
+  assert.ok(button, "open button is rendered");
+  assert.equal(textOf(button), "Open project");
+  assert.equal(button.tip, "Open Project Console");
+  button.onClick({}, cx);
+  assert.deepEqual(runCalls.slice(-2), [
+    ["space.select", { id: "s-workspace" }],
+    ["tab.select", { id: "t-project" }],
+  ], "open button selects the existing Project Console tab");
+  const zh = loadMod("zh");
+  const zhButton = findById(zh.view.render(zh.cx), (id) => id === "pc-side-projects-open")[0];
+  assert.equal(textOf(zhButton), "打开项目");
+});
+
+test("projects sidebar: header Open Project button creates a console tab when absent", () => {
+  const { view, cx, runCalls } = loadMod("en", { panes: [] });
+  const button = findById(view.render(cx), (id) => id === "pc-side-projects-open")[0];
+  button.onClick({}, cx);
+  assert.deepEqual(runCalls.at(-1), ["tab.new", {
+    name: "项目", mod: "project-console", space: "s-workspace", focus: true,
+  }]);
 });
 
 test("projects sidebar: reload parses mctl proj ls --json and surfaces failures", async () => {

@@ -9,6 +9,7 @@ export const DICTS = {
   "zh": {
     "projects.title": "项目",
     "projects.tip": "打开项目控制台",
+    "projects.open": "打开项目",
     "projects.empty": "还没有项目。",
     "projects.loading": "正在加载项目…",
     "projects.error": "项目列表暂时不可用。",
@@ -19,6 +20,7 @@ export const DICTS = {
   "en": {
     "projects.title": "Projects",
     "projects.tip": "Open Project Console",
+    "projects.open": "Open project",
     "projects.empty": "No projects yet.",
     "projects.loading": "Loading projects…",
     "projects.error": "Projects are unavailable.",

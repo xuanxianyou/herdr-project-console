@@ -303,14 +303,21 @@ export default class ProjectConsoleProjects extends View {
         .child(div().text_size(12).line_height("18px").text_color(t.dim).child(String(projects.length)));
     }
 
-    // Static section heading: same non-clickable label as Spaces / Agents.
+    // Static section label with a compact trailing button into Project Console.
     const heading = h_flex().id("pc-side-projects-head").h(36).flex_none().mx(8).px(8)
       .items_center().justify_between().text_size(11.5).font_medium().text_color(t.dim)
       .child(h_flex().id("pc-side-projects-toggle").gap(6).items_center().cursor_pointer()
         .on_click((_e, cx) => toggleSidebarSection("projects", cx))
         .child(svg(folded ? CHEVRON_RIGHT : CHEVRON_DOWN).size(11).flex_none().text_color(t.dim))
         .child(div().id("pc-side-projects-title").child(this.L("projects.title")))
-        .when(projects.length > 0, (el) => el.child(div().text_color(t.dim).opacity(0.8).child(String(projects.length)))));
+        .when(projects.length > 0, (el) => el.child(div().text_color(t.dim).opacity(0.8).child(String(projects.length)))))
+      .child(h_flex().id("pc-side-projects-open").flex_none().gap(2).items_center().h(24).pl(6).pr(4)
+        .rounded(6).cursor_pointer().text_size(10.5).text_color(t.dim)
+        .hover((s) => s.bg(t.hover).text_color(t.foreground))
+        .tooltip(this.L("projects.tip"))
+        .on_click((_e, cx) => { cx.stop_propagation(); showConsole(); })
+        .child(this.L("projects.open"))
+        .child(svg(CHEVRON_RIGHT).size(9).flex_none().text_color(t.dim)));
 
     const notes = !projects.length
       ? div().px(16).text_size(12).line_height("18px").text_color(t.dim)
