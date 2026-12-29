@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Align the Projects sidebar header to the same 36px height as other collapsible sections.
+
 ## 0.1.0
 
 - Initial public snapshot of Project Console for Herdr.
