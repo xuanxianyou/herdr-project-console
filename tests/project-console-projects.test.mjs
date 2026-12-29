@@ -311,7 +311,7 @@ test("projects sidebar source: static heading, local fold affordances, no server
   assert.equal(source.includes("// openProject") || source.includes("setShared(SIDEBAR_REQUEST_KEY"), true);
   assert.ok(headSrc.includes('id("pc-side-projects-open")'), "heading has an Open Project button");
   assert.ok(headSrc.includes("showConsole()"), "heading button opens the Project Console tab");
-  assert.ok(source.includes("folder-open.svg"), "heading button uses the folder-open icon");
+  assert.ok(source.includes("open-project.svg"), "heading button uses the folder-open icon");
 });
 
 test("projects sidebar: header Open Project button selects the existing console tab", () => {

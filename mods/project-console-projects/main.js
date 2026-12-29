@@ -28,7 +28,7 @@ const PROJECT_ICON = "mods/workspace-chrome/folder.svg";
 const TERMINAL_ICON = "mods/workspace-chrome/terminal.svg";
 const CHEVRON_DOWN = "mods/workspace-chrome/chevron-down.svg";
 const CHEVRON_RIGHT = "mods/workspace-chrome/chevron-right.svg";
-const OPEN_PROJECT_ICON = "mods/project-console-projects/folder-open.svg";
+const OPEN_PROJECT_ICON = "mods/project-console-projects/open-project.svg";
 
 const SIDEBAR_FOLD_KEY = "sidebar.sections.folded";
 const SIDEBAR_WEIGHT_KEY = "sidebar.sections.weights";
@@ -304,7 +304,7 @@ export default class ProjectConsoleProjects extends View {
         .child(div().text_size(12).line_height("18px").text_color(t.dim).child(String(projects.length)));
     }
 
-    // Static section label with a compact folder-open button into Project Console.
+    // Static section label with a compact open-project button into Project Console.
     const heading = h_flex().id("pc-side-projects-head").h(36).flex_none().mx(8).px(8)
       .items_center().justify_between().text_size(11.5).font_medium().text_color(t.dim)
       .child(h_flex().id("pc-side-projects-toggle").gap(6).items_center().cursor_pointer()
