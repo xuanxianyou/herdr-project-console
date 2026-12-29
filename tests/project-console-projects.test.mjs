@@ -311,6 +311,7 @@ test("projects sidebar source: static heading, local fold affordances, no server
   assert.equal(source.includes("// openProject") || source.includes("setShared(SIDEBAR_REQUEST_KEY"), true);
   assert.ok(headSrc.includes('id("pc-side-projects-open")'), "heading has an Open Project button");
   assert.ok(headSrc.includes("showConsole()"), "heading button opens the Project Console tab");
+  assert.ok(source.includes("folder-open.svg"), "heading button uses the folder-open icon");
 });
 
 test("projects sidebar: header Open Project button selects the existing console tab", () => {
@@ -318,7 +319,7 @@ test("projects sidebar: header Open Project button selects the existing console 
   const tree = view.render(cx);
   const button = findById(tree, (id) => id === "pc-side-projects-open")[0];
   assert.ok(button, "open button is rendered");
-  assert.equal(textOf(button), "Open project");
+  assert.equal(textOf(button), "", "the header button is icon-only");
   assert.equal(button.tip, "Open Project Console");
   button.onClick({}, cx);
   assert.deepEqual(runCalls.slice(-2), [
@@ -327,7 +328,7 @@ test("projects sidebar: header Open Project button selects the existing console 
   ], "open button selects the existing Project Console tab");
   const zh = loadMod("zh");
   const zhButton = findById(zh.view.render(zh.cx), (id) => id === "pc-side-projects-open")[0];
-  assert.equal(textOf(zhButton), "打开项目");
+  assert.equal(zhButton.tip, "打开项目控制台");
 });
 
 test("projects sidebar: header Open Project button creates a console tab when absent", () => {

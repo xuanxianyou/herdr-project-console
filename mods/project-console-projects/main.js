@@ -28,6 +28,7 @@ const PROJECT_ICON = "mods/workspace-chrome/folder.svg";
 const TERMINAL_ICON = "mods/workspace-chrome/terminal.svg";
 const CHEVRON_DOWN = "mods/workspace-chrome/chevron-down.svg";
 const CHEVRON_RIGHT = "mods/workspace-chrome/chevron-right.svg";
+const OPEN_PROJECT_ICON = "mods/project-console-projects/folder-open.svg";
 
 const SIDEBAR_FOLD_KEY = "sidebar.sections.folded";
 const SIDEBAR_WEIGHT_KEY = "sidebar.sections.weights";
@@ -303,7 +304,7 @@ export default class ProjectConsoleProjects extends View {
         .child(div().text_size(12).line_height("18px").text_color(t.dim).child(String(projects.length)));
     }
 
-    // Static section label with a compact trailing button into Project Console.
+    // Static section label with a compact folder-open button into Project Console.
     const heading = h_flex().id("pc-side-projects-head").h(36).flex_none().mx(8).px(8)
       .items_center().justify_between().text_size(11.5).font_medium().text_color(t.dim)
       .child(h_flex().id("pc-side-projects-toggle").gap(6).items_center().cursor_pointer()
@@ -311,13 +312,12 @@ export default class ProjectConsoleProjects extends View {
         .child(svg(folded ? CHEVRON_RIGHT : CHEVRON_DOWN).size(11).flex_none().text_color(t.dim))
         .child(div().id("pc-side-projects-title").child(this.L("projects.title")))
         .when(projects.length > 0, (el) => el.child(div().text_color(t.dim).opacity(0.8).child(String(projects.length)))))
-      .child(h_flex().id("pc-side-projects-open").flex_none().gap(2).items_center().h(24).pl(6).pr(4)
-        .rounded(6).cursor_pointer().text_size(10.5).text_color(t.dim)
+      .child(div().id("pc-side-projects-open").size(24).flex_none().flex().items_center().justify_center()
+        .rounded(6).cursor_pointer().text_color(t.dim)
         .hover((s) => s.bg(t.hover).text_color(t.foreground))
         .tooltip(this.L("projects.tip"))
         .on_click((_e, cx) => { cx.stop_propagation(); showConsole(); })
-        .child(this.L("projects.open"))
-        .child(svg(CHEVRON_RIGHT).size(9).flex_none().text_color(t.dim)));
+        .child(svg(OPEN_PROJECT_ICON).size(14).flex_none()));
 
     const notes = !projects.length
       ? div().px(16).text_size(12).line_height("18px").text_color(t.dim)

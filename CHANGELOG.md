@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Use a compact folder-open icon for the Projects header button.
+
 ## 0.1.2
 
 - Add a compact Open Project button to the Projects section header.
